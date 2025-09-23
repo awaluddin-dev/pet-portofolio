@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+
+:root {
+  --owl-primary: #4c6b94;
+  --owl-secondary: #8b5a2b;
+  --owl-accent: #d4af37;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--color-library-brown-100);
+}
+
+@theme {
+  --color-library-brown-100: #f5f1e6;
+  --color-library-brown-200: #e8dcc9;
+  --color-library-brown-300: #d4c4a3;
+  --color-library-brown-400: #b99f75;
+  --color-library-brown-500: #a0855a;
+  --color-library-brown-600: #836847;
+  --color-library-brown-700: #69523a;
+  --color-library-brown-800: #554332;
+  --color-library-brown-900: #48392c;
+  --color-owl-theme-light: #f0e6d2;
+  --color-owl-theme-dark: #4c6b94;
+}
+
+/* Custom utilities untuk tema perpustakaan */
+@layer utilities {
+  .text-shadow-lg {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .owl-float {
+    animation: owl-float 6s ease-in-out infinite;
+  }
+}
+
+/* Animasi kustom */
+@keyframes owl-float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+/* Style untuk dark mode */
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: theme('colors.library-brown.900');
+    color: theme('colors.library-brown.100');
+  }
+}
